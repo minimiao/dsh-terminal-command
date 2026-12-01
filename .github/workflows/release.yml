@@ -76,13 +76,22 @@ jobs:
         run: node --check client.js
 
       - name: Create package archive
-        run: mkdir -p release && npm pack --ignore-scripts --pack-destination release
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf release
+          mkdir -p release
+          npm pack --ignore-scripts --pack-destination release
+          archive=(release/*.tgz)
+          test "${#archive[@]}" -eq 1
+          mv "${archive[0]}" release/dsh-terminal-command.tgz
+
 
       - name: Create checksum
         shell: bash
         run: |
           set -euo pipefail
-          sha256sum release/*.tgz | tee release/SHA256SUMS
+          sha256sum release/dsh-terminal-command.tgz | tee release/SHA256SUMS
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
@@ -91,5 +100,5 @@ jobs:
           name: ${{ steps.release.outputs.tag }}
           generate_release_notes: true
           files: |
-            release/*.tgz
+            release/dsh-terminal-command.tgz
             release/SHA256SUMS
