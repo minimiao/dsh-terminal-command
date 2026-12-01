@@ -1,0 +1,1 @@
+{"meta":{"title":"Commandes de terminal","description":"Exécute les commandes soumises par l’utilisateur avec l’accès complet du compte système, sans bac à sable ni approbation supplémentaire. Des cartes fixes affichent la sortie et permettent un arrêt direct. Les résultats sont ajoutés au contexte sans réveiller le modèle. La saisie interactive n’est pas fournie."}}

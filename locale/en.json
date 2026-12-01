@@ -1,0 +1,1 @@
+{"meta":{"title":"Terminal commands","description":"Run user-submitted terminal commands with the operating-system account's full access, without an additional sandbox or approval prompt. Fixed conversation cards show captured output and offer direct stopping. Completion records enter model context without waking the model. Interactive terminal input is not provided."}}

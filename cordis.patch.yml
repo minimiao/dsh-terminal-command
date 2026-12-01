@@ -1,0 +1,6 @@
+- insert:
+    - id: terminal-command
+      name: 'dsh-terminal-command'
+      config:
+        captureBytes: 65536
+        contextBytes: 16384
